@@ -1,0 +1,6 @@
+{
+  "name": "Plataforma de Pedidos y Administración de Comidas",
+  "description": "Plataforma web integrada para pedidos de comida online con integración a WhatsApp y panel administrativo para gestión de pedidos, productos, inventario y métricas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

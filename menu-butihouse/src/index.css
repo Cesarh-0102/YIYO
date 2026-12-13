@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ----------------------------------------------------
+ * Dark Theme Global Reset & Transitions
+ * ---------------------------------------------------- */
+:root {
+  color-scheme: light dark;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background-color: #0c0d11;
+  color: #f3f4f6;
+}
+
+/* ----------------------------------------------------
+ * Bulletproof Input & Form Element Contrast System
+ * Ensures all inputs on light/white backgrounds have
+ * bold dark text, even in dark mode, preventing invisible text!
+ * ---------------------------------------------------- */
+
+/* Universal light-background input rule: Always dark/black text */
+input.bg-white,
+select.bg-white,
+textarea.bg-white,
+input[class*="bg-white"],
+select[class*="bg-white"],
+textarea[class*="bg-white"],
+input[class*="bg-neutral-50"],
+select[class*="bg-neutral-50"],
+textarea[class*="bg-neutral-50"],
+input[class*="bg-neutral-100"],
+select[class*="bg-neutral-100"],
+textarea[class*="bg-neutral-100"],
+input[class*="bg-neutral-200"],
+select[class*="bg-neutral-200"],
+textarea[class*="bg-neutral-200"] {
+  color: #111827 !important; /* Neutral 900 */
+}
+
+/* Explicit Dark Mode Overrides for light inputs vs dark inputs */
+.dark input.bg-white,
+.dark select.bg-white,
+.dark textarea.bg-white,
+.dark input[class*="bg-white"]:not([class*="dark:bg-neutral-"]):not([class*="dark:bg-black"]):not([class*="dark:bg-slate-"]):not([class*="dark:bg-zinc-"]):not([class*="dark:bg-stone-"]),
+.dark select[class*="bg-white"]:not([class*="dark:bg-neutral-"]):not([class*="dark:bg-black"]):not([class*="dark:bg-slate-"]):not([class*="dark:bg-zinc-"]):not([class*="dark:bg-stone-"]),
+.dark textarea[class*="bg-white"]:not([class*="dark:bg-neutral-"]):not([class*="dark:bg-black"]):not([class*="dark:bg-slate-"]):not([class*="dark:bg-zinc-"]):not([class*="dark:bg-stone-"]),
+.dark input[class*="bg-neutral-50"]:not([class*="dark:bg-neutral-"]):not([class*="dark:bg-black"]),
+.dark select[class*="bg-neutral-50"]:not([class*="dark:bg-neutral-"]):not([class*="dark:bg-black"]),
+.dark textarea[class*="bg-neutral-50"]:not([class*="dark:bg-neutral-"]):not([class*="dark:bg-black"]),
+.dark input[class*="bg-neutral-100"]:not([class*="dark:bg-neutral-"]):not([class*="dark:bg-black"]),
+.dark select[class*="bg-neutral-100"]:not([class*="dark:bg-neutral-"]):not([class*="dark:bg-black"]),
+.dark textarea[class*="bg-neutral-100"]:not([class*="dark:bg-neutral-"]):not([class*="dark:bg-black"]) {
+  color: #111827 !important; /* Deep dark text on white/light inputs */
+  background-color: #ffffff;
+}
+
+/* Dark mode inputs with dark backgrounds have crisp white text */
+.dark input[class*="dark:bg-neutral-800"],
+.dark input[class*="dark:bg-neutral-850"],
+.dark input[class*="dark:bg-neutral-900"],
+.dark input[class*="dark:bg-neutral-950"],
+.dark select[class*="dark:bg-neutral-800"],
+.dark select[class*="dark:bg-neutral-850"],
+.dark select[class*="dark:bg-neutral-900"],
+.dark select[class*="dark:bg-neutral-950"],
+.dark textarea[class*="dark:bg-neutral-800"],
+.dark textarea[class*="dark:bg-neutral-850"],
+.dark textarea[class*="dark:bg-neutral-900"],
+.dark textarea[class*="dark:bg-neutral-950"] {
+  color: #f9fafb !important; /* Neutral 50 */
+}
+
+/* Fallback for form controls */
+input::placeholder,
+textarea::placeholder {
+  color: #9ca3af;
+  opacity: 1;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #737373;
+}
+
+.dark input.bg-white::placeholder,
+.dark textarea.bg-white::placeholder {
+  color: #9ca3af !important;
+}
+
+/* ----------------------------------------------------
+ * Clean, Elegant & Modern Custom Scrollbars
+ * ---------------------------------------------------- */
+
+/* Modern standard scrollbar styling for Firefox & compliant browsers */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(163, 163, 163, 0.35) transparent;
+}
+
+.dark * {
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+/* WebKit-based browsers (Chrome, Edge, Safari, Opera) */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(163, 163, 163, 0.35);
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(115, 115, 115, 0.65);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.35);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background-color: rgba(234, 88, 12, 0.7); /* Orange-600 subtle accent on drag */
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Sleek hidden scrollbars when smooth touch-scrolling is needed */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Dark surface scrollbar refinement */
+.dark-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+.dark-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.dark-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.4);
+}
+
+/* ----------------------------------------------------
+ * App Viewport Shell (Ensures Headers, Floating Bars & Modals
+ * stay rock-solidly fixed across Mobile, Tablet & Desktop)
+ * ---------------------------------------------------- */
+html,
+body,
+#root {
+  height: 100%;
+  height: 100dvh;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Modals & fixed overlays viewport guarantee */
+.app-modal-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 50 !important;
+}

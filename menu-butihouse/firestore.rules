@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Permite lectura y escritura completa para que la plataforma de pedidos,
+    // sincronización en la nube, catálogo, inventario y pedidos funcionen sin restricciones de permisos.
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}

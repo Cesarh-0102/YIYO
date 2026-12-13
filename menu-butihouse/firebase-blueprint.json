@@ -1,0 +1,53 @@
+{
+  "entities": {
+    "pedidos": {
+      "title": "Pedidos",
+      "description": "Pedidos registrados por clientes",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "codigoPedido": { "type": "string" },
+        "total": { "type": "number" },
+        "estado": { "type": "string" },
+        "fechaCreacion": { "type": "string" }
+      }
+    },
+    "productos": {
+      "title": "Productos",
+      "description": "Platos y productos del restaurante con escandallo y receta de insumos",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "nombre": { "type": "string" },
+        "categoriaId": { "type": "string" },
+        "precioVenta": { "type": "number" },
+        "costoEstimado": { "type": "number" },
+        "stockDisponible": { "type": "number" }
+      }
+    },
+    "inventario": {
+      "title": "Inventario de Insumos",
+      "description": "Insumos, carnes y materias primas del restaurante",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "nombre": { "type": "string" },
+        "stockActual": { "type": "number" },
+        "stockMinimo": { "type": "number" },
+        "costoUnitario": { "type": "number" }
+      }
+    },
+    "adicionales": {
+      "title": "Adicionales y Agregados",
+      "description": "Adicionales y adiciones que se agregan a los platos con sincronización de precios",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "nombre": { "type": "string" },
+        "precio": { "type": "number" },
+        "activo": { "type": "boolean" },
+        "productoId": { "type": "string" }
+      }
+    }
+  }
+}
